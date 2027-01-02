@@ -22,7 +22,21 @@ export const createProduct = async (req, res) => {
 
 export const getAllProducts = async (req, res) => {
     try {
-        const products = await Product.find({});
+        const { search, category } = req.query;
+        const filter = {};
+
+        if(search){
+            filter.name = {
+                $regex: search,
+                $options: "i" 
+            }
+        };
+
+        if(category){
+            filter.category = category
+        };
+
+        const products = await Product.find(filter);
 
         return res.status(200).json({
             message: "Product fetched successfully",
